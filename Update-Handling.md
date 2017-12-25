@@ -19,13 +19,15 @@ client.start()
 client.idle()
 ```
 
-The last line, `client.idle()` is not strictly necessary but highly recommended; it will block your script execution until you press <kbd>CTRL+C</kbd> and automatically call the `stop` method which stops the Client and gently close the underlying connection.
+The last line, `client.idle()` is not strictly necessary but highly recommended; it will block your script execution until you press <kbd>CTRL</kbd><kbd>C</kbd> and automatically call the `stop` method which stops the Client and gently close the underlying connection.
 
 # Examples
 
 - Echo:
 
   ``` python
+  from pyrogram.api import types
+
   def callback(update):
       if isinstance(update, types.UpdateShortMessage) and not update.out:
           client.send_message(update.user_id, update.message)
